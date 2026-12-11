@@ -28,4 +28,8 @@ I implemented the CRUD operations in the existing `src/` structure.
 - **Error Handling:** `errorHandler.ts` returns 400 for Zod validation and malformed JSON errors; logs unexpected errors and returns 500.
 - **Endpoints Implemented:** POST (201), GET all (200), GET by ID (200/404), PUT (200/404), DELETE (204/404). PUT replaces editable fields but does not update server-managed ID/creation time.
 
-*Note: TypeScript compilation could not be completed because Express, Zod, and Node type dependencies were not yet installed in the repository. No files outside the API source were changed.*
+*Verification note: TypeScript compilation was initially unavailable because dependencies were not installed. With dependencies available, the compiler identified a CommonJS/`verbatimModuleSyntax` mismatch and Zod 3-style validator options used with Zod 4; these were corrected and checked with `npx tsc --noEmit`.*
+
+| Issue Found | Modifications Made | Why it was necessary |
+| :--- | :--- | :--- |
+| **TypeScript build incompatibilities** | Set `verbatimModuleSyntax` to `false` to match the package's CommonJS module type, and updated the task schemas to use Zod 4's `error` option. | The actual compiler diagnostics identified a module-mode mismatch and obsolete Zod 3-style error options. The controller's `Record<string, never>` parameters were not reported as errors when module checking was isolated. |
