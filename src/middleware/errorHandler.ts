@@ -18,6 +18,18 @@ export const errorHandler: ErrorRequestHandler = (
     return;
   }
 
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "type" in error &&
+    error.type === "entity.parse.failed"
+  ) {
+    response.status(400).json({
+      message: "Malformed JSON request body.",
+    });
+    return;
+  }
+
   console.error(error);
   response.status(500).json({
     message: "Internal server error.",

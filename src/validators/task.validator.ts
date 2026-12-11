@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createTaskSchema = z.object({
+const taskBodySchema = z.object({
   title: z
     .string({
       required_error: "Title is required.",
@@ -19,6 +19,10 @@ export const createTaskSchema = z.object({
     required_error: "Status is required.",
     invalid_type_error: "Status must be pending or completed.",
   }),
-});
+}).strict();
+
+export const createTaskSchema = taskBodySchema;
+export const updateTaskSchema = taskBodySchema;
 
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
+export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;

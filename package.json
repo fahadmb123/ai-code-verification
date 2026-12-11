@@ -1,0 +1,25 @@
+{
+  "name": "ai-code-verification",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000a\u0000i\u0000-\u0000c\u0000o\u0000d\u0000e\u0000-\u0000v\u0000e\u0000r\u0000i\u0000f\u0000i\u0000c\u0000a\u0000t\u0000i\u0000o\u0000n\u0000\r\u0000 \u0000",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fahadmb123/ai-code-verification.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fahadmb123/ai-code-verification/issues"
+  },
+  "homepage": "https://github.com/fahadmb123/ai-code-verification#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}
