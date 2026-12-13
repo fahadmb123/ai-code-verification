@@ -1,5 +1,3 @@
-import { describe, it } from "mocha";
-import { expect } from "chai";
 import request from "supertest";
 import app from "../app";
 
@@ -15,11 +13,10 @@ describe("Task API - Integration Tests", () => {
       .post("/api/tasks")
       .send(newTask);
 
-    // Assert the HTTP status
-    expect(response.status).to.equal(201);
+    expect(response.status).toBe(201);
     
-    // Assert the response body
-    expect(response.body).to.have.property("id");
-    expect(response.body.title).to.equal("Integration Task");
+
+    expect(response.body).toHaveProperty("id");
+    expect(response.body.title).toBe("Integration Task");
   });
 });

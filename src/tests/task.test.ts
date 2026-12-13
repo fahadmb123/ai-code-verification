@@ -1,49 +1,45 @@
-import { expect } from "chai";
 import { taskService } from "../services/task.service"; 
-import { describe, it } from "mocha";
-import sinon from "sinon";
-import crypto from "crypto";
+import * as crypto from "crypto";
+
+
+jest.mock("crypto", () => ({
+  ...jest.requireActual("crypto"),
+  randomUUID: jest.fn(),
+}));
 
 describe("Task Service - Unit Tests", () => {
   
   it("should create a new task successfully", () => {
-    // 1. ARRANGE
     const newTaskData = {
-      title: "Learn Mocha",
+      title: "Learn Jest",
       description: "Write the first test",
       status: "pending" as const
     };
 
-    // 2. ACT
     const createdTask = taskService.create(newTaskData);
 
-    // 3. ASSERT
-    expect(createdTask).to.be.an("object");
-    expect(createdTask).to.have.property("id");
-    expect(createdTask.title).to.equal("Learn Mocha");
-    expect(createdTask.status).to.equal("pending");
-  })
+    expect(createdTask).toBeDefined();
+    expect(createdTask).toHaveProperty("id");
+    expect(createdTask.title).toBe("Learn Jest");
+    expect(createdTask.status).toBe("pending");
+  });
 
-
-  it("should use Sinon to stub randomUUID", () => {
-    // 1. ARRANGE: Stub the crypto module
+  it("should use Jest to mock randomUUID", () => {
     const fakeId = "fake-uuid-999";
-    const stub = sinon.stub(crypto, "randomUUID").returns(fakeId as any);
+    
+    
+    (crypto.randomUUID as jest.Mock).mockReturnValue(fakeId);
 
     const taskData = {
       title: "Mocked Task",
-      description: "Testing Sinon",
+      description: "Testing Jest Mocks",
       status: "pending" as const
     };
 
-    // 2. ACT
     const createdTask = taskService.create(taskData);
 
-    // 3. ASSERT
-    expect(createdTask.id).to.equal(fakeId);
-    
-    // 4. RESTORE: Always restore the stub so it doesn't break other tests!
-    stub.restore(); 
+ 
+    expect(createdTask.id).toBe(fakeId);
   });
 
 });
