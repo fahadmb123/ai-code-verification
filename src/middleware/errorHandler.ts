@@ -1,12 +1,7 @@
 import type { ErrorRequestHandler, NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 
-export const errorHandler: ErrorRequestHandler = (
-  error: unknown,
-  _request: Request,
-  response: Response,
-  _next: NextFunction,
-): void => {
+export const errorHandler: ErrorRequestHandler = (error: unknown,_request: Request, response: Response,_next: NextFunction,): void => {
   if (error instanceof ZodError) {
     response.status(400).json({
       message: "Validation failed.",
@@ -19,7 +14,7 @@ export const errorHandler: ErrorRequestHandler = (
   }
 
   if (
-    typeof error === "object" &&
+  typeof error === "object" &&
     error !== null &&
     "type" in error &&
     error.type === "entity.parse.failed"
