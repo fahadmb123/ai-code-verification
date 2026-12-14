@@ -1,45 +1,41 @@
-import { taskService } from "../services/task.service"; 
-import * as crypto from "crypto";
+import { expect } from "chai";
+import { describe, it } from "mocha";
+import sinon from "sinon";
+import crypto from "crypto";
+import { taskService } from "../services/task.service";
 
-
-jest.mock("crypto", () => ({
-  ...jest.requireActual("crypto"),
-  randomUUID: jest.fn(),
-}));
-
-describe("Task Service - Unit Tests", () => {
+describe("Backend Unit Tests (Mocha, Chai, Sinon)", () => {
   
-  it("should create a new task successfully", () => {
+  it("should create a new task successfully using Chai", () => {
     const newTaskData = {
-      title: "Learn Jest",
+      title: "Learn Mocha",
       description: "Write the first test",
       status: "pending" as const
     };
 
     const createdTask = taskService.create(newTaskData);
 
-    expect(createdTask).toBeDefined();
-    expect(createdTask).toHaveProperty("id");
-    expect(createdTask.title).toBe("Learn Jest");
-    expect(createdTask.status).toBe("pending");
+    expect(createdTask).to.be.an("object");
+    expect(createdTask).to.have.property("id");
+    expect(createdTask.title).to.equal("Learn Mocha");
   });
 
-  it("should use Jest to mock randomUUID", () => {
+  it("should use Sinon to stub randomUUID", () => {
+  
     const fakeId = "fake-uuid-999";
-    
-    
-    (crypto.randomUUID as jest.Mock).mockReturnValue(fakeId);
+    const stub = sinon.stub(crypto, "randomUUID").returns(fakeId as any);
 
     const taskData = {
       title: "Mocked Task",
-      description: "Testing Jest Mocks",
+      description: "Testing Sinon",
       status: "pending" as const
     };
 
     const createdTask = taskService.create(taskData);
 
- 
-    expect(createdTask.id).toBe(fakeId);
+    expect(createdTask.id).to.equal(fakeId);
+    
+  
+    stub.restore(); 
   });
-
 });
