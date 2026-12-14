@@ -21,7 +21,6 @@ describe("Backend Unit Tests (Mocha, Chai, Sinon)", () => {
   });
 
   it("should use Sinon to stub randomUUID", () => {
-  
     const fakeId = "fake-uuid-999";
     const stub = sinon.stub(crypto, "randomUUID").returns(fakeId as any);
 
@@ -35,7 +34,14 @@ describe("Backend Unit Tests (Mocha, Chai, Sinon)", () => {
 
     expect(createdTask.id).to.equal(fakeId);
     
-  
     stub.restore(); 
   });
+
+  it("should give tasks in the array using Chai", () => {
+    const tasks = taskService.findAll();
+
+    expect(tasks).to.be.an("array");
+    expect(tasks.length).to.be.equal(1);
+  });
+
 });

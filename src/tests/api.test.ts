@@ -1,5 +1,6 @@
 import request from "supertest";
 import app from "../app";
+import {expect} from "chai";
 
 describe("Task API - Integration Tests", () => {
   it("should create a task via POST /api/tasks", async () => {
@@ -13,10 +14,10 @@ describe("Task API - Integration Tests", () => {
       .post("/api/tasks")
       .send(newTask);
 
-    expect(response.status).toBe(201);
+    expect(response.status).to.equal(201);
     
 
-    expect(response.body).toHaveProperty("id");
-    expect(response.body.title).toBe("Integration Task");
+    expect(response.body).to.have.property("id");
+    expect(response.body.title).to.equal("Integration Task");
   });
 });
